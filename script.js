@@ -1,32 +1,28 @@
-function addNumbers() {
-  const num1 = parseFloat(document.getElementById("num1").value);
-  const num2 = parseFloat(document.getElementById("num2").value);
-  const result = num1 + num2;
-  document.getElementById("result").innerText = "Result: " + result;
+let displayValue = "0";
+
+function updateDisplay() {
+  document.getElementById("display").innerText = displayValue;
 }
 
-function subtractNumbers() {
-  const num1 = parseFloat(document.getElementById("num1").value);
-  const num2 = parseFloat(document.getElementById("num2").value);
-  const result = num1 - num2;
-  document.getElementById("result").innerText = "Result: " + result;
-}
-
-function multiplyNumbers() {
-  const num1 = parseFloat(document.getElementById("num1").value);
-  const num2 = parseFloat(document.getElementById("num2").value);
-  const result = num1 * num2;
-  document.getElementById("result").innerText = "Result: " + result;
-}
-
-function divideNumbers() {
-  const num1 = parseFloat(document.getElementById("num1").value);
-  const num2 = parseFloat(document.getElementById("num2").value);
-
-  if (num2 === 0) {
-    document.getElementById("result").innerText = "Error: Division by 0";
+function appendValue(value) {
+  if (displayValue === "0") {
+    displayValue = value;
   } else {
-    const result = num1 / num2;
-    document.getElementById("result").innerText = "Result: " + result;
+    displayValue += value;
   }
+  updateDisplay();
+}
+
+function clearDisplay() {
+  displayValue = "0";
+  updateDisplay();
+}
+
+function calculateResult() {
+  try {
+    displayValue = eval(displayValue).toString();
+  } catch {
+    displayValue = "Error";
+  }
+  updateDisplay();
 }
